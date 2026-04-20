@@ -1,0 +1,45 @@
+<div *ngIf="showLayout()" class="app-wrapper">
+  <app-header></app-header>
+  <!-- <app-sidebar></app-sidebar> -->
+  <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+  <div class="sidebar-brand">
+    <a routerLink="/dashboard" class="brand-link">
+       <span class="brand-text"><i class="bi bi-people-fill"></i> Employee Management</span>
+    </a>
+  </div>
+  <div class="sidebar-wrapper">
+    <nav class="mt-2">
+      <ul class="nav sidebar-menu flex-column">
+        <li class="nav-item">
+          <!-- Use /dashboard instead of / to avoid confusion -->
+          <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+            <i class="nav-icon bi bi-speedometer"></i><p>Dashboard</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/employee" routerLinkActive="active" class="nav-link">
+            <i class="nav-icon bi bi-person"></i><p>Employees</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a (click)="logout()" style="cursor: pointer;" class="nav-link">
+             <i class="nav-icon bi bi-box-arrow-in-right"></i><p>Log Out</p>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</aside>
+
+  <!-- Use ONLY ONE main tag with the app-main class -->
+  <main class="app-main">
+      <router-outlet></router-outlet>
+  </main>
+  
+  <app-footer></app-footer>
+</div>
+
+<div *ngIf="!showLayout()" class="login-page bg-body-secondary">
+    <router-outlet></router-outlet>
+</div>
+

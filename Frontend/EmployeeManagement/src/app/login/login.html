@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title> Login Page</title>
+
+    <!--begin::Accessibility Meta Tags-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#007bff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+    <!--end::Accessibility Meta Tags-->
+
+    <!--begin::Primary Meta Tags-->
+    <meta name="title" content="Login Page" />
+    <meta name="author" content="ColorlibHQ" />
+    <meta
+      name="description"
+      content="AdminLTE is a Free Bootstrap 5 Admin Dashboard, 30 example pages using Vanilla JS. Fully accessible with WCAG 2.1 AA compliance."
+    />
+    <meta
+      name="keywords"
+      content="bootstrap 5, bootstrap, bootstrap 5 admin dashboard, bootstrap 5 dashboard, bootstrap 5 charts, bootstrap 5 calendar, bootstrap 5 datepicker, bootstrap 5 tables, bootstrap 5 datatable, vanilla js datatable, colorlibhq, colorlibhq dashboard, colorlibhq admin dashboard, accessible admin panel, WCAG compliant"
+    />
+    <!--end::Primary Meta Tags-->
+
+
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="login-page bg-body-secondary">
+    <div class="login-box">
+      <div class="login-logo">
+        <a href="#"><b>Employee Management</b></a>
+      </div>
+      <!-- /.login-logo -->
+      <div class="card">
+        <div class="card-body login-card-body">
+          <p class="login-box-msg">Sign in to start your session</p>
+
+          <form #loginForm="ngForm" (ngSubmit)="login(loginForm)">
+            <div class="row">
+            <div class="input-group mb-3">
+              <input type="email" 
+                    class="form-control" 
+                    placeholder="Email" 
+                    name="email"
+                    [(ngModel)]="user.email"
+                    required
+                    #email="ngModel"/>
+              <div class="input-group-text">
+                <span class="bi bi-envelope"></span>
+              </div>
+            </div>
+              <div class="error" *ngIf="email.invalid && email.touched">
+                Email is required
+              </div>
+            </div>
+            <div class="row">
+                <div class="input-group mb-3">
+                  <input type="password" 
+                        class="form-control" 
+                        placeholder="Password" 
+                        name="password"
+                        [(ngModel)]="user.password"
+                        required
+                        #password="ngModel"/>
+
+                  <div class="input-group-text">
+                    <span class="bi bi-lock-fill"></span>
+                  </div>
+                </div>
+                <div class="error" *ngIf="password.invalid && password.touched">
+                  Password is required
+                </div>
+              </div>
+            <!--begin::Row-->
+            <div class="row">
+              <div class="col-8">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" #rememberMe="ngModel" [(ngModel)]="user.rememberMe" name="rememberMe" value="" id="flexCheckDefault" />
+                  <label class="form-check-label" for="flexCheckDefault"> Remember Me </label>
+                </div>
+              </div>
+              <!-- /.col -->
+              <div class="col-4">
+                <div class="d-grid gap-2">
+                  <button type="submit" class="btn btn-primary" [disabled]="loginForm.invalid">Sign In</button>
+                </div>
+              </div>
+              <!-- /.col -->
+            </div>
+            <!--end::Row-->
+          </form>
+
+          <p class="mb-1">
+            <a href="#">I forgot my password</a>
+          </p>
+          <p class="mb-0">
+            <a routerLink="/register" class="text-center"> Register a new membership </a>
+          </p>
+        </div>
+        <!-- /.login-card-body -->
+      </div>
+    </div>
+
+  </body>
+  <!--end::Body-->
+</html>

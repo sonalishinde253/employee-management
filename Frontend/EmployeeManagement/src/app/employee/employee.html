@@ -1,0 +1,103 @@
+<main class="app-main">
+    <!--begin::App Content Header-->
+    <div class="app-content-header">
+        <!--begin::Container-->
+        <div class="container-fluid">
+        <!--begin::Row-->
+        <div class="row">
+            <div class="col-sm-6">
+            <h3 class="mb-0">Employee</h3>
+            </div>
+            <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-end">
+                <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Employee</li>
+            </ol>
+            </div>
+        </div>
+        <!--end::Row-->
+        <div class="row">
+             <div class="alert alert-success alert-dismissible fade show" role="alert" *ngIf="successMessage != ''">
+               {{successMessage}}
+               <button type="button" class="btn-close" (click)="successMessage = ''" aria-label="Close"></button>
+
+            </div>
+             <div class="alert alert-danger alert-dismissible fade show" role="alert" *ngIf="errorMessage != ''">
+               {{errorMessage}}
+                 <button type="button" class="btn-close" (click)="errorMessage = ''" aria-label="Close"></button>
+
+            </div>
+        </div>
+        <div class="row">
+             <div class="col-sm-10"></div>
+              <div class="col-sm-2">
+                <a type="button"  routerLink="/add-employee" class="btn btn-primary">
+                    Add Employee
+                </a>
+            </div>
+        </div>
+        </div>
+        <!--end::Container-->
+    </div>
+    <!--end::App Content Header-->
+    <!--begin::App Content-->
+    <div class="app-content">
+        <!--begin::Container-->
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card mb-4">
+                    <div class="card-header">
+                        <h3 class="card-title">Employee List</h3>
+                    </div>
+                    <!-- /.card-header -->
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th style="width: 10px">#</th>
+                                <th>Id</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Designation</th>
+                                <th>Salary</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="align-middle" *ngFor="let emp of employees;let i = index">
+                                <td>{{i+1}}</td>
+                                <td>{{emp.empId}}</td>
+                                <td>{{emp.empName}}</td>
+                                <td>{{emp.email}}</td>
+                                <td>{{emp.designation}}</td>
+                                <td>{{emp.salary}}</td>
+                                <td>
+                                    <a (click)="editEmployee(emp.empId)" style="color: blue;cursor: pointer;"><i class="bi bi-pencil-square"></i></a>&nbsp;&nbsp;&nbsp;&nbsp;
+                                    <a (click)="deleteEmployee(emp.empId)" style="cursor: pointer;color: red;"><i class="bi bi-trash-fill"></i></a>
+                                </td>
+                            </tr>
+                           
+                        </tbody>
+                        </table>
+                    </div>
+                    <!-- /.card-body -->
+                    <div class="card-footer clearfix">
+                        <ul class="pagination pagination-sm m-0 float-end">
+                        <li class="page-item" [class.disabled] ="currentPage === 1">
+                            <a class="page-link" (click)="getAllEmployees(currentPage - 1)" style="cursor: pointer;">&laquo;</a>
+                        </li>
+                        <li class="page-item" *ngFor="let p of pageNumbers" [class.active]="p === currentPage" style="cursor: pointer;">
+                            <a class="page-link" (click)="getAllEmployees(p)">{{p}}</a>
+                        </li>
+                        <li class="page-item" [class.disabled] ="currentPage === totalPages">
+                            <a class="page-link" (click)="getAllEmployees(currentPage + 1)" style="cursor: pointer;">&raquo;</a>
+                        </li>
+                        </ul>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

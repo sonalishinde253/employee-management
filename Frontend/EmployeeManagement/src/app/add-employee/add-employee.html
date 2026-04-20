@@ -1,0 +1,131 @@
+<main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+              <div class="col-sm-6">
+                <h3 class="mb-0">Add Employee</h3>
+              </div>
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                  <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">Add Employee</li>
+                </ol>
+              </div>
+            </div>
+            <!--end::Row-->
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content Header-->
+        <!--begin::App Content-->
+        <div class="app-content">
+          <!--begin::Container-->
+            <div class="container-fluid">
+                <div class="row">
+                <div class="col-md-12">
+                <div class="card card-warning card-outline mb-4">
+                  <!--begin::Header-->
+                  <div class="card-header">
+                    <div class="card-title">Add Employee</div>
+                  </div>
+                  <!--end::Header-->
+                  <!--begin::Form-->
+                  <form #employeeForm="ngForm" (ngSubmit)="onSubmit(employeeForm)">
+                    <!--begin::Body-->
+                    <div class="card-body">
+                      <!-- <div class="row mb-3">
+                        <label for="inputEmpID" class="col-sm-2 col-form-label">ID *</label>
+                        <div class="col-sm-10">
+                          <input type="text" 
+                                class="form-control"
+                                id="inputEmpID" 
+                                name="empId"
+                                [(ngModel)]="employee.empId"
+                                required
+                                #empId="ngModel"/>
+                            <div class="text-danger" *ngIf="empId.invalid && empId.touched">
+                                Employee ID is required
+                            </div>
+                        </div>
+                      </div> -->
+                      <div class="row mb-3">
+                        <label for="inputName" class="col-sm-2 col-form-label">Name *</label>
+                        <div class="col-sm-10">
+                          <input type="text" 
+                                class="form-control" 
+                                id="inputName" 
+                                name="empName"
+                                [(ngModel)] ="employee.empName"
+                                required
+                                #empName="ngModel"/>
+                             <div class="text-danger" *ngIf="empName.invalid && empName.touched">
+                                Employee Name is required
+                            </div>
+                        </div>
+                      </div> 
+                      <div class="row mb-3">
+                        <label for="inputEmail" class="col-sm-2 col-form-label">Email *</label>
+                        <div class="col-sm-10">
+                          <input type="text" 
+                                class="form-control" 
+                                id="inputEmail" 
+                                name="email"
+                                [(ngModel)] ="employee.email"
+                                required
+                                #email="ngModel"/>
+                             <div class="text-danger" *ngIf="email.invalid && email.touched">
+                                Valid Email is required
+                            </div>
+                        </div>
+                      </div> 
+                      <div class="row mb-3">
+                        <label for="inputDesignation" class="col-sm-2 col-form-label">Designation *</label>
+                        <div class="col-sm-10">
+                          <input type="text"
+                                 class="form-control"
+                                 id="inputDesignation"
+                                 name="designation"
+                                 [(ngModel)] ="employee.designation"
+                                 required
+                                 #designation="ngModel"
+                                />
+                             <div class="text-danger" *ngIf="designation.invalid && designation.touched">
+                                Designation is required
+                            </div>
+                        </div>
+                      </div> 
+                      <div class="row mb-3">
+                        <label for="inputSalary" class="col-sm-2 col-form-label">Salary *</label>
+                        <div class="col-sm-10">
+                          <input type="text" 
+                                class="form-control" 
+                                id="inputSalary" 
+                                name="salary"
+                                [(ngModel)] ="employee.salary"
+                                required
+                                #salary="ngModel"         
+                               />
+                             <div class="text-danger" *ngIf="salary.invalid && salary.touched">
+                                Salary is required
+                            </div>
+                        </div>
+                      </div>                     
+                    </div>
+                    <!--end::Body-->
+                    <!--begin::Footer-->
+                    <div class="card-footer">
+                      <button type="submit" class="btn btn-info float-end" [disabled]="employeeForm.invalid">Add</button>
+                      <button (click)="back()" type="button" class="btn float-end">Cancel</button>
+                    </div>
+                    <!--end::Footer-->
+                  </form>
+                  <!--end::Form-->
+                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>

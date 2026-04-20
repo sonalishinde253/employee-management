@@ -1,0 +1,38 @@
+<!-- dashboard.component.html -->
+<div class="app-content-header">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-sm-6"><h3 class="mb-0">Dashboard</h3></div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-end">
+          <li class="breadcrumb-item"><a href="#">Home</a></li>
+          <li class="breadcrumb-item active">Dashboard</li>
+        </ol>
+      </div>
+    </div>
+    <div class="row">
+      <div class="alert alert-success alert-dismissible fade show" role="alert" *ngIf="message != '' && message!= null">
+          {{message}}
+          <button type="button" class="btn-close" (click)="message = ''" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="app-content">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-lg-3 col-6">
+        <div class="small-box text-bg-primary">
+          <div class="inner">
+            <h3>150</h3>
+            <p>New Orders</p>
+          </div>
+          <!-- SVG icon code here... -->
+          <a href="#" class="small-box-footer">More info <i class="bi bi-link-45deg"></i></a>
+        </div>
+      </div>
+      <!-- Add your other col-lg-3 boxes here... -->
+    </div>
+  </div>
+</div>

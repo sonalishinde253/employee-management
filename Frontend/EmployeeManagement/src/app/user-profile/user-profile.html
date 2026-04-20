@@ -1,0 +1,122 @@
+<!-- dashboard.component.html -->
+<div class="app-content-header">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-sm-6"><h3 class="mb-0">User Profile </h3></div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-end">
+          <li class="breadcrumb-item"><a href="#">Home</a></li>
+          <li class="breadcrumb-item active">Profile</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="app-content">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="card card-warning card-outline mb-4">
+                  <!--begin::Header-->
+                  <div class="card-header">
+                    <div class="card-title">Update Profile</div>
+                  </div>
+                  <!--end::Header-->
+                  <!--begin::Form-->
+                  <form #userForm="ngForm" (ngSubmit)="updateProfile(userForm)">
+                    <!--begin::Body-->
+                    <div class="card-body">
+                      <div class="row mb-4">
+                        <label for="inputFullName" class="col-sm-2 col-form-label">Full Name</label>
+                        <div class="col-sm-8">
+                          <input type="text" 
+                                name="userName" 
+                                class="form-control" 
+                                id="inputFullName" 
+                                [(ngModel)]="user.userName"
+                                #userName = "ngModel"
+                                
+                                />
+                        </div>
+                        
+                      </div>                      
+                      <div class="row mb-4">
+                        <label for="inputEmail3" class="col-sm-2 col-form-label">Email</label>
+                        <div class="col-sm-8">
+                          <input type="email" 
+                                name="email" 
+                                class="form-control" 
+                                id="inputEmail3" 
+                                [(ngModel)]="user.email"
+                                #email = "ngModel"
+                                
+                                />
+                        </div>
+                      
+                      </div>
+                      <div class="row mb-4">
+                        <label class="col-sm-2 col-form-label">Current Image</label>
+                        <div class="col-sm-8">
+                            <!-- 1. Check if user has an image. 
+                                2. Point to your backend 'uploads' folder. 
+                                3. Use a fallback image if user.image is empty -->
+                            <img 
+                            [src]="user.image ? 'http://localhost:8080/uploads/' + user.image : 'assets/img/default-avatar.png'" 
+                            alt="Profile Image" 
+                            class="rounded shadow-sm"
+                            style="width: 100px; height: 100px; object-fit: cover;"
+                            />
+                        </div>
+                        </div>
+
+                        <div class="row mb-4">
+                        <label for="inputFile" class="col-sm-2 col-form-label">Change Image</label>
+                        <div class="col-sm-8">
+                            <input type="file" 
+                                class="form-control" 
+                                id="inputFile" 
+                                (change)="onFileSelected($event)" />
+                        </div>
+                        </div>
+
+                            <!-- <div class="row mb-4">
+                                <label for="inputFile" class="col-sm-2 col-form-label">Image</label>
+                                <div class="col-sm-8">
+                                <input type="file" 
+                                        name="image" 
+                                        class="form-control" 
+                                        id="inputFile" 
+                                        (change)="onFileSelected($event)"
+                                        />
+                                </div>
+                                
+                            </div>   -->
+                      <div class="row mb-4">
+                        <label for="inputRole" class="col-sm-2 col-form-label">Role</label>
+                        <div class="col-sm-8">
+                            <select class="form-select" 
+                                    id="validationUserRole" 
+                                    name="userRole" 
+                                    [(ngModel)]="user.role"
+                                    #userRole = "ngModel"
+                                    >
+                                <option selected disabled value="">Choose...</option>
+                                 <option value="Admin">Admin</option>
+                                 <option value="User">User</option>
+                             </select>
+                         
+                        </div>
+                      </div>                   
+                    </div>
+                    <!--end::Body-->
+                    <!--begin::Footer-->
+                    <div class="card-footer">
+                      <button type="submit" class="btn btn-warning">Update</button>
+                    </div>
+                    <!--end::Footer-->
+                  </form>
+                  <!--end::Form-->
+                </div>
+    </div>
+  </div>
+</div>
