@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { Router, RouterModule, RouterOutlet } from '@angular/router';
 import { Header } from "./header/header";
-import { Sidebar } from "./sidebar/sidebar";
+// import { Sidebar } from "./sidebar/sidebar";
 import { Footer } from "./footer/footer";
 import { CommonModule } from '@angular/common';
 import { LocalStorageService } from './services/local-storage-service';

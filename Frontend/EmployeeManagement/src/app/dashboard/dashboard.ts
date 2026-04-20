@@ -4,7 +4,7 @@ import { Header } from '../header/header';
 import { Footer } from '../footer/footer';
 import { User } from '../model/User';
 import { LocalStorageService } from '../services/local-storage-service';
-import { Sidebar } from "../sidebar/sidebar";
+// import { Sidebar } from "../sidebar/sidebar";
 import { NgIf } from '@angular/common';
 
 
@@ -13,7 +13,7 @@ import { NgIf } from '@angular/common';
   imports: [RouterOutlet,
     RouterLink, // Essential for [routerLink]
     Header,
-    Footer, Sidebar, NgIf],
+    Footer, NgIf],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })

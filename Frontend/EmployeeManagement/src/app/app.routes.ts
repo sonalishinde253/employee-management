@@ -7,6 +7,7 @@ import { EditEmployee } from './edit-employee/edit-employee';
 import { Register } from './register/register';
 import { Login } from './login/login';
 import { UserProfile } from './user-profile/user-profile';
+import { authGuard } from './services/auth-guard';
 
 export const routes: Routes = [
     
@@ -14,12 +15,12 @@ export const routes: Routes = [
 
     {path:"login",component:Login},
     {path:"register",component:Register},
-    {path:"user-profile",component:UserProfile},
+    {path:"user-profile",component:UserProfile,canActivate:[authGuard]},
 
-    {path:"dashboard",component:Dashboard},
-    {path:"employee",component:Employee},
-    {path:"add-employee",component:AddEmployee},
-    {path:"edit-employee/:id",component:EditEmployee},
+    {path:"dashboard",component:Dashboard,canActivate:[authGuard]},
+    {path:"employee",component:Employee,canActivate:[authGuard]},
+    {path:"add-employee",component:AddEmployee,canActivate:[authGuard]},
+    {path:"edit-employee/:id",component:EditEmployee,canActivate:[authGuard]},
 
     { path: "**", redirectTo: "login" } 
 ];
